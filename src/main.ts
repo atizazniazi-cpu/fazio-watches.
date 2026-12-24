@@ -1,0 +1,5 @@
+import './styles.css';
+const targets=document.querySelectorAll('.product-card,.craft-image,.craft-copy,.closing');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.12});
+targets.forEach(target=>{target.classList.add('reveal');observer.observe(target)});
+document.querySelectorAll('[data-tilt]').forEach(target=>{target.addEventListener('pointermove',event=>{if(matchMedia('(max-width:760px)').matches)return;const r=target.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;const image=target.querySelector('img');if(image&&target.classList.contains('hero-image-wrap'))image.style.transform=`rotateY(${x*9}deg) rotateX(${-y*8}deg) scale(1.025)`;else target.style.transform=`perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg) translateY(-3px)`});target.addEventListener('pointerleave',()=>{target.style.transform='';const image=target.querySelector('img');if(image)image.style.transform=''})});
